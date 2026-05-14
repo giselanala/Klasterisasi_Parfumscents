@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Preference - Noon Perfume</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <!-- Navbar -->
+    <header class="navbar">
+      <div class="logo">Noon Perfume</div>
+
+      <nav class="menu">
+        <a href="index.html">Home</a>
+        <a href="preference.html" class="active">Preference</a>
+        <a href="scents.html">Scents</a>
+        <a href="about.html">About</a>
+      </nav>
+    </header>
+
+    <!-- Header -->
+    <section class="page-header">
+      <h1>Build Your Scent Profile!</h1>
+      <p>Select your preferences to unlock your perfect fragrance ✨</p>
+    </section>
+
+   <!-- FORM -->
+</form>
+<section class="form-section">
+  <form id="preferenceForm">
+
+    <!-- Concentration -->
+    <label>Concentration</label>
+    <select name="concentration">
+      <option value="">-- Pilih --</option>
+      <option value="EDP">Eau De Parfum</option>
+      <option value="EDT">Eau De Toilette</option>
+      <option value="PDT">Parfum</option>
+      <option value="EDC">Eau de Cologne</option>
+      <option value="Oil">Oil</option>
+    </select>
+
+    <!-- Gender -->
+    <label>Gender</label>
+    <select name="gender">
+      <option value="">-- Pilih --</option>
+      <option value="Men">Men</option>
+      <option value="Women">Women</option>
+      <option value="Unisex">Unisex</option>
+      <option value="Kids Unisex">Kids Unisex</option>
+    </select>
+
+    <!-- Scents -->
+    <label>Scents</label>
+    <p class="info-text">Maksimal pilih 3 aroma</p>
+    <div id="dynamicScents" class="checkbox-group"></div>
+    <p id="warning" class="warning-text"></p>
+    <button type="submit">Find Your Scents</button>
+
+  </form>
+
+<script>
+/* =========================
+   AUTO GENERATE SCENTS
+========================= */
+fetch("hasilparfum.json")
+  .then(res => res.json())
+  .then(data => {
+    const container = document.getElementById("dynamicScents");
+    let scentsSet = new Set();
+
+    data.forEach(item => {
+      Object.keys(item).forEach(key => {
+        if (key.startsWith("scents_") && item[key] == 1) {
+          scentsSet.add(key.replace("scents_", ""));
+        }
+      });
+    });
+
+    scentsSet.forEach(scent => {
+      container.innerHTML += `
+        <label>
+          <input type="checkbox" name="scent" value="${scent}">
+          ${scent}
+        </label>
+      `;
+    });
+  });
+
+/* =========================
+   BATASI SCENT (maksimal 3)
+========================= */
+const maxScent = 3;
+
+document.addEventListener("change", function(e) {
+  if (e.target.name === "scent") {
+
+    let checked = document.querySelectorAll(
+      'input[name="scent"]:checked'
+    );
+
+    let warning = document.getElementById("warning");
+
+    if (checked.length > maxScent) {
+      e.target.checked = false;
+      warning.innerText = "Maksimal hanya 3 scent!";
+    } else {
+      warning.innerText = "";
+    }
+  }
+});
+
+/* =========================
+   SUBMIT FORM
+========================= */
+document.getElementById("preferenceForm")
+  .addEventListener("submit", function(e) {
+      e.preventDefault();
+
+    const getChecked = (name) => {
+      return Array.from(
+        document.querySelectorAll(
+          `input[name="${name}"]:checked`
+        )
+      ).map(el => el.value);
+    };
+
+    const data = {
+      concentration: this.concentration.value,
+      gender: this.gender.value,
+      scent: getChecked("scent")
+    };
+
+    // validasi minimal isi
+    if (
+      !data.concentration &&
+      !data.gender &&
+      data.scent.length === 0
+    ) {
+      alert("Isi minimal 1 preferensi!");
+      return;
+    }
+
+    // kirim data lewat URL (tanpa localStorage)
+    const params = new URLSearchParams();
+
+    if (data.concentration) {
+      params.append(
+        "concentration",
+        data.concentration
+      );
+    }
+
+    if (data.gender) {
+      params.append(
+        "gender",
+        data.gender
+      );
+    }
+
+    data.scent.forEach(s => {
+      params.append("scent", s);
+    });
+
+    window.location.href =
+      `result.html?${params.toString()}`;
+});
+</script>
+</script>
+  </body>
+</html>
