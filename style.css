@@ -1,0 +1,383 @@
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+
+/* BODY */
+body {
+  background-image: url("bg1.jpg");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  min-height: 100vh;
+  overflow-x: hidden; /* ⬅️ jangan hidden semua */
+}
+
+/* NAVBAR */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 50px;
+  background: black;
+}
+
+/* LOGO */
+.logo {
+  color: #ffef14;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+/* MENU */
+.menu {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  position: relative;
+}
+
+/* LINK */
+.menu a {
+  color: white;
+  text-decoration: none;
+  padding: 10px 5px;
+  transition: 0.3s;
+  position: relative;
+}
+
+.menu a:hover,
+.menu a.active {
+  color: #ffef14;
+}
+
+/* SLIDER (GARIS BAWAH) */
+.slider {
+  position: absolute;
+  bottom: -5px;
+  height: 3px;
+  background: #ffef14;
+  border-radius: 10px;
+  transition: 0.3s;
+}
+
+/* posisi slider (rapi & konsisten) */
+.menu a:nth-child(1).active ~ .slider {
+  left: 0;
+  width: 50px;
+}
+.menu a:nth-child(2).active ~ .slider {
+  left: 80px;
+  width: 80px;
+}
+.menu a:nth-child(3).active ~ .slider {
+  left: 180px;
+  width: 70px;
+}
+.menu a:nth-child(4).active ~ .slider {
+  left: 270px;
+  width: 70px;
+}
+
+/* HERO */
+.hero-center {
+  height: 90vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
+
+.hero-center h1 {
+  color: white;
+}
+
+.hero-center p {
+  color: #ddd;
+}
+
+/* IMAGE */
+.hero-img {
+  width: 280px;
+}
+.container {
+  display: flex;
+  flex-direction: column; /* biar isi ke bawah (h1, p, img, button) */
+  align-items: center; /* tengah horizontal */
+  justify-content: center; /* tengah vertikal */
+  text-align: center; /* teks ikut tengah */
+  height: 100vh; /* full layar */
+}
+/* BUTTON */
+.btn-start {
+  background: #ffd700;
+  color: black;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-start:hover {
+  transform: scale(1.05);
+}
+
+/* FORM */
+.form-section {
+  padding: 40px;
+  display: flex;
+  justify-content: center;
+}
+
+.form-section form {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  display: grid;
+  gap: 12px;
+  width: 400px;
+}
+
+/* INPUT */
+select,
+input {
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+/* BUTTON FORM */
+form button {
+  background: #ffef14;
+  color: black;
+  border: none;
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* SCENTS */
+.scents-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 25px;
+  padding: 40px;
+}
+
+.scent-card {
+  background: rgba(0, 0, 0, 0.8);
+  padding: 25px;
+  border-radius: 15px;
+  text-align: center;
+  transition: 0.3s;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.scent-card:hover {
+  transform: translateY(-10px);
+  border: 1px solid #ffef14;
+}
+
+.scent-card h3 {
+  color: #ffef14;
+  margin-bottom: 10px;
+}
+
+.scent-card p {
+  color: #ddd;
+  font-size: 14px;
+}
+
+/* RESULT CARD */
+.card-container {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding: 40px;
+}
+
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  width: 250px;
+}
+/* result */
+/* RESULT */
+.result {
+  padding: 40px;
+  display: flex;
+  justify-content: center;
+}
+
+.card-container {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* CARD RESULT */
+.card {
+  background: rgba(0, 0, 0, 0.8);
+  color: white;
+  padding: 20px;
+  border-radius: 15px;
+  width: 250px;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: 0.3s;
+  width: 100%;
+  height: 125px;
+  max-width: 350px;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+  border: 1px solid #ffef14;
+}
+
+.card h3 {
+  color: #ffef14;
+  margin-bottom: 10px;
+}
+/* preference */
+
+/* Header */
+.page-header {
+  text-align: center;
+  padding: 20px 50px;
+}
+
+.page-header h1 {
+  color: #ffffff;
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+.page-header p {
+  color: #000000;
+}
+.form-section label {
+  color: #333; /* bisa ganti sesuai tema */
+  font-weight: 600;
+  display: block; /* biar turun ke bawah */
+  margin-bottom: 5px;
+  margin-top: 15px;
+}
+/* Form Section */
+.form-section {
+  display: flex;
+  justify-content: center;
+  padding: 10px;
+}
+
+/* Form Card */
+form {
+  padding: 30px;
+  border-radius: 15px;
+  width: 400px;
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.05);
+}
+
+/* Label */
+form label {
+  display: block;
+  margin-top: 15px;
+  margin-bottom: 5px;
+  font-size: 14px;
+  color: #cbd5f5;
+}
+
+/* Input & Select */
+form input,
+form select {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+  background: #000000;
+  color: white;
+}
+
+/* Placeholder */
+form input::placeholder {
+  color: #64748b;
+}
+
+/* Button */
+form button {
+  width: 100%;
+  margin-top: 20px;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background: #facc15;
+  color: #020617;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+form button:hover {
+  background: #fde047;
+  transform: scale(1.03);
+}
+.info-text {
+  font-size: 13px;
+  color: #facc15;
+  margin-bottom: 5px;
+}
+
+.warning-text {
+  font-size: 12px;
+  color: red;
+  margin-top: 5px;
+}
+/* about */
+/* About Container */
+.about-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  padding: 40px;
+}
+
+/* Card */
+.about-card {
+  background: #020617;
+  padding: 25px;
+  border-radius: 15px;
+  transition: 0.3s;
+  border: 1px solid rgba(255,255,255,0.05);
+}
+
+/* Hover */
+.about-card:hover {
+  transform: translateY(-5px);
+  background: #0f172a;
+}
+
+/* Judul */
+.about-card h2 {
+  margin-bottom: 10px;
+  color: #facc15;
+  text-align: center;
+}
+
+/* Isi */
+.about-card p {
+  font-size: 14px;
+  color: #94a3b8;
+  line-height: 1.6;
+  text-align: justify;
+
+}
