@@ -9,7 +9,7 @@ const user = {
 
 const container = document.getElementById("resultContainer");
 
-fetch("data/hasilparfum.json")
+fetch("../data/hasilparfum.json")
   .then(res => res.json())
   .then(data => {
 

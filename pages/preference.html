@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <title>Preference - Noon Perfume</title>
-    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="../style.css">
   </head>
 
   <body>
@@ -12,7 +12,7 @@
       <div class="logo">Noon Perfume</div>
 
       <nav class="menu">
-        <a href="index.html">Home</a>
+        <a href="../home.html">Home</a>
         <a href="preference.html" class="active">Preference</a>
         <a href="scents.html">Scents</a>
         <a href="about.html">About</a>
@@ -64,7 +64,7 @@
 /* =========================
    AUTO GENERATE SCENTS
 ========================= */
-fetch("data/hasilparfum.json")
+fetch("../data/hasilparfum.json")
   .then(res => res.json())
   .then(data => {
     const container = document.getElementById("dynamicScents");
